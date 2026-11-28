@@ -417,7 +417,7 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
@@ -757,7 +757,9 @@
     }
 
     .modal-backdrop {
-      display: none;
+      display: none !important;
+      visibility: hidden;
+      pointer-events: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -768,7 +770,9 @@
     }
 
     .modal-backdrop.is-open {
-      display: flex;
+      display: flex !important;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .modal-content {
@@ -1004,7 +1008,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Как это выглядит</h2>
-          <p>Фасады двух точек и свежая продукция — без меню и ценников.</p>
+          <p>Две точки — нажми на фасад, чтобы посмотреть продукцию.</p>
         </div>
         <div class="gallery-grid">
           <article class="photo-card" data-gallery="nekrasova" data-index="0">
@@ -1020,48 +1024,6 @@
               <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
             </div>
             <div class="photo-caption">Рижский пр., 16 · фасад</div>
-          </article>
-          <article class="photo-card" data-gallery="rizhsky" data-index="0">
-            <div class="photo-box">
-              <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком">
-            </div>
-            <div class="photo-caption">Пончики в пудре и кофе</div>
-          </article>
-          <article class="photo-card" data-gallery="rizhsky" data-index="1">
-            <div class="photo-box">
-              <img src="images/product-2.jpg" alt="Румяные пончики крупным планом">
-            </div>
-            <div class="photo-caption">Горячие пончики с пылу с жару</div>
-          </article>
-          <article class="photo-card" data-gallery="rizhsky" data-index="2">
-            <div class="photo-box">
-              <img src="images/product-3.jpg" alt="Сет пончиков с тёмным напитком">
-            </div>
-            <div class="photo-caption">Пончики и ягодный морс</div>
-          </article>
-          <article class="photo-card" data-gallery="rizhsky" data-index="3">
-            <div class="photo-box">
-              <img src="images/product-4.jpg" alt="Пончики с кофейным напитком">
-            </div>
-            <div class="photo-caption">Пончики и какао</div>
-          </article>
-          <article class="photo-card" data-gallery="nekrasova" data-index="0">
-            <div class="photo-box">
-              <img src="images/nekrasova-donut.jpg" alt="Пончик в сахарной пудре с кофе, Некрасова, 17">
-            </div>
-            <div class="photo-caption">Пончик с пудрой и кофе навынос</div>
-          </article>
-          <article class="photo-card" data-gallery="nekrasova" data-index="1">
-            <div class="photo-box">
-              <img src="images/nekrasova-snack.jpg" alt="Выпечка с начинкой и кофе, Некрасова, 17">
-            </div>
-            <div class="photo-caption">Сытный блинчик и кофе</div>
-          </article>
-          <article class="photo-card" data-gallery="nekrasova" data-index="2">
-            <div class="photo-box">
-              <img src="images/nekrasova-drink.jpg" alt="Блинчик и морс, Некрасова, 17">
-            </div>
-            <div class="photo-caption">Блинчики с джемом, сметаной и морс</div>
           </article>
         </div>
       </div>
@@ -1189,14 +1151,14 @@
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="mapModal">
+  <div class="modal-backdrop" id="mapModal" hidden aria-hidden="true">
     <div class="modal-content">
       <button class="modal-close" id="mapModalClose" type="button" aria-label="Закрыть">×</button>
       <img id="mapModalImg" alt="Схема проезда">
     </div>
   </div>
 
-  <div class="modal-backdrop" id="photoModal">
+  <div class="modal-backdrop" id="photoModal" hidden aria-hidden="true">
     <div class="gallery-modal">
       <button class="modal-close" id="photoModalClose" type="button" aria-label="Закрыть">×</button>
       <div class="gallery-title" id="photoModalTitle"></div>
@@ -1263,12 +1225,16 @@
     document.querySelectorAll('[data-map]').forEach((btn) => {
       btn.addEventListener('click', () => {
         mapModalImg.src = btn.getAttribute('data-map');
+        mapModal.hidden = false;
+        mapModal.setAttribute('aria-hidden', 'false');
         mapModal.classList.add('is-open');
       });
     });
 
     function closeMapModal() {
       mapModal.classList.remove('is-open');
+      mapModal.hidden = true;
+      mapModal.setAttribute('aria-hidden', 'true');
       mapModalImg.src = '';
     }
 
@@ -1339,11 +1305,15 @@
         photoDots.appendChild(dot);
       });
       renderGallery();
+      photoModal.hidden = false;
+      photoModal.setAttribute('aria-hidden', 'false');
       photoModal.classList.add('is-open');
     }
 
     function closePhotoModal() {
       photoModal.classList.remove('is-open');
+      photoModal.hidden = true;
+      photoModal.setAttribute('aria-hidden', 'true');
       photoModalImg.src = '';
     }
 
