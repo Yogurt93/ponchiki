@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Псковские пончики — два ресторана в Пскове</title>
+  <link rel="stylesheet" href="assets/vendor/aura-glow.css">
   <style>
     :root {
       --bg: #17110d;
@@ -48,12 +49,17 @@
     }
 
     html[data-theme="dark"] body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(232, 93, 63, 0.18), transparent 45%),
-        radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.12), transparent 50%),
-        radial-gradient(circle at 50% 78%, rgba(232, 93, 63, 0.14), transparent 55%);
-      background-attachment: fixed;
+      background-color: transparent;
+      background-image: none;
+    }
+
+    html[data-theme="dark"] {
+      background-color: #17110d;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
     }
 
     html[data-theme="light"] body {
@@ -732,6 +738,14 @@
   </style>
 </head>
 <body>
+  <div class="mesh-layer" aria-hidden="true">
+    <canvas id="mesh-gradient"></canvas>
+    <div class="aura-blobs">
+      <span class="aura-blob aura-blob-a"></span>
+      <span class="aura-blob aura-blob-b"></span>
+      <span class="aura-blob aura-blob-c"></span>
+    </div>
+  </div>
   <header class="header">
     <div class="container header-inner">
       <div class="brand">
@@ -770,9 +784,11 @@
             <div class="stat"><strong>2</strong><span>адреса в городе</span></div>
           </div>
         </div>
-        <div class="hero-media">
-          <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком">
-        </div>
+        <glow-card class="glow-hero" variant="border">
+          <div class="hero-media">
+            <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком">
+          </div>
+        </glow-card>
       </div>
     </section>
 
@@ -904,36 +920,42 @@
           <p>Рейтинг 5.0 на Яндекс Картах · более 1 100 оценок</p>
         </div>
         <div class="reviews-grid">
-          <article class="review-card">
-            <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">«Самые вкусные пончики в Пскове! Жарят прямо при тебе, горячие, воздушные, внутри много сгущёнки. Заходим каждый раз, когда гуляем в центре».</p>
-            </div>
-            <div class="review-author">
-              <strong>Анна К.</strong>
-              <span>Яндекс Карты · Некрасова, 17</span>
-            </div>
-          </article>
-          <article class="review-card">
-            <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">«Отлично, что открылись на Рижском! Беру с варёной сгущёнкой и горячий кофе навынос — порция большая, тесто не жирное, готовят за пару минут».</p>
-            </div>
-            <div class="review-author">
-              <strong>Дмитрий М.</strong>
-              <span>Яндекс Карты · Рижский пр., 16</span>
-            </div>
-          </article>
-          <article class="review-card">
-            <div>
-              <div class="stars">★★★★★</div>
-              <p class="review-text">«Легендарное место, за которым всегда стоит очередь, но движется она очень быстро. Пончики с пылу с жару и в сахарной пудре — вкус детства».</p>
-            </div>
-            <div class="review-author">
-              <strong>Елена С.</strong>
-              <span>Яндекс Карты · Некрасова, 17</span>
-            </div>
-          </article>
+          <glow-card variant="border">
+            <article class="review-card">
+              <div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">«Самые вкусные пончики в Пскове! Жарят прямо при тебе, горячие, воздушные, внутри много сгущёнки. Заходим каждый раз, когда гуляем в центре».</p>
+              </div>
+              <div class="review-author">
+                <strong>Анна К.</strong>
+                <span>Яндекс Карты · Некрасова, 17</span>
+              </div>
+            </article>
+          </glow-card>
+          <glow-card variant="border">
+            <article class="review-card">
+              <div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">«Отлично, что открылись на Рижском! Беру с варёной сгущёнкой и горячий кофе навынос — порция большая, тесто не жирное, готовят за пару минут».</p>
+              </div>
+              <div class="review-author">
+                <strong>Дмитрий М.</strong>
+                <span>Яндекс Карты · Рижский пр., 16</span>
+              </div>
+            </article>
+          </glow-card>
+          <glow-card variant="border">
+            <article class="review-card">
+              <div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">«Легендарное место, за которым всегда стоит очередь, но движется она очень быстро. Пончики с пылу с жару и в сахарной пудре — вкус детства».</p>
+              </div>
+              <div class="review-author">
+                <strong>Елена С.</strong>
+                <span>Яндекс Карты · Некрасова, 17</span>
+              </div>
+            </article>
+          </glow-card>
         </div>
         <div class="reviews-more">
           <!-- Вставить прямую ссылку на Яндекс Карты -->
@@ -949,37 +971,42 @@
           <p>Каждая точка — на своей карте. Улицу видно сразу.</p>
         </div>
         <div class="locations-grid">
-          <article class="loc-card">
-            <div class="loc-media">
-              <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17">
-            </div>
-            <div class="loc-body">
-              <h3>Некрасова, 17</h3>
-              <p class="loc-meta">Центр · Ежедневно 09:00–21:00. Навынос и на месте.</p>
-              <div class="loc-actions">
-                <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
-                <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
-                <button class="btn btn-outline btn-sm" type="button" data-map="images/map-nekrasova.png">Схема проезда</button>
+          <glow-card variant="border">
+            <article class="loc-card">
+              <div class="loc-media">
+                <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17">
               </div>
-            </div>
-          </article>
-          <article class="loc-card">
-            <div class="loc-media">
-              <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
-            </div>
-            <div class="loc-body">
-              <h3>Рижский пр., 16</h3>
-              <p class="loc-meta">ТК «Рижский» · Ежедневно 09:00–20:00. Навынос и на месте.</p>
-              <div class="loc-actions">
-                <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
-                <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
-                <button class="btn btn-outline btn-sm" type="button" data-map="images/map-rizhsky.png">Схема проезда</button>
+              <div class="loc-body">
+                <h3>Некрасова, 17</h3>
+                <p class="loc-meta">Центр · Ежедневно 09:00–21:00. Навынос и на месте.</p>
+                <div class="loc-actions">
+                  <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
+                  <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
+                  <button class="btn btn-outline btn-sm" type="button" data-map="images/map-nekrasova.png">Схема проезда</button>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </glow-card>
+          <glow-card variant="border">
+            <article class="loc-card">
+              <div class="loc-media">
+                <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
+              </div>
+              <div class="loc-body">
+                <h3>Рижский пр., 16</h3>
+                <p class="loc-meta">ТК «Рижский» · Ежедневно 09:00–20:00. Навынос и на месте.</p>
+                <div class="loc-actions">
+                  <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
+                  <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
+                  <button class="btn btn-outline btn-sm" type="button" data-map="images/map-rizhsky.png">Схема проезда</button>
+                </div>
+              </div>
+            </article>
+          </glow-card>
         </div>
 
         <div class="slider-wrap">
+          <glow-card class="glow-slider" variant="border">
           <div class="slider-box" id="ppSlider">
             <img class="slider-slide is-active" src="images/product-1.jpg" alt="Пончики в пудре">
             <img class="slider-slide" src="images/product-2.jpg" alt="Румяные пончики">
@@ -990,6 +1017,7 @@
             <button type="button" class="slider-btn slider-prev" id="ppPrev" aria-label="Назад">‹</button>
             <button type="button" class="slider-btn slider-next" id="ppNext" aria-label="Вперёд">›</button>
           </div>
+          </glow-card>
           <div class="slider-dots" id="ppDots"></div>
         </div>
       </div>
@@ -1081,6 +1109,36 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeMapModal();
+    });
+  </script>
+  <script type="module">
+    import { MeshGradient } from './assets/vendor/mesh-gradient.esm.js';
+    import { register } from './assets/vendor/glow-card.js';
+
+    register();
+
+    const canvas = document.getElementById('mesh-gradient');
+    const mesh = new MeshGradient(canvas, {
+      backgroundColor: '#17110d',
+      colors: ['#e85d3f', '#2b1710', '#d97706', '#17110d'],
+      density: 8,
+      radius: 900,
+      blurAmount: 110,
+      noiseIntensity: 8,
+      speed: 6,
+      morphSpeed: 0.015,
+      isStatic: false
+    });
+
+    function syncMeshTheme() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) mesh.pause();
+      else mesh.resume();
+    }
+
+    syncMeshTheme();
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      requestAnimationFrame(syncMeshTheme);
     });
   </script>
 </body>
