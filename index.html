@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Псковские пончики — две точки в Пскове</title>
+  <style>
+    :root {
+      --bg: #17110d;
+      --surface: #221913;
+      --surface-2: #2b2018;
+      --text: #f7efe8;
+      --muted: #b8a89a;
+      --accent: #e85d3f;
+      --accent-hover: #ff6e4f;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #fbf6f0;
+      --surface: #ffffff;
+      --surface-2: #f3eae0;
+      --text: #231811;
+      --muted: #6e5c50;
+      --accent: #d94e30;
+      --accent-hover: #bf3f23;
+      --border: rgba(35, 24, 17, 0.12);
+      --shadow: 0 10px 28px rgba(35, 24, 17, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .draft-badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    #themeToggle {
+      width: auto;
+      min-width: 42px;
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: var(--text);
+      padding: 8px 14px;
+    }
+
+    #themeToggle svg {
+      width: 18px;
+      height: 18px;
+      display: none;
+    }
+
+    html[data-theme="dark"] #themeToggle .icon-moon { display: block; }
+    html[data-theme="light"] #themeToggle .icon-sun { display: block; }
+
+    .hero {
+      padding: 44px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      margin: 0 0 22px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .ng-banner {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ng-banner strong {
+      color: var(--text);
+    }
+
+    .ng-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .ng-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+    }
+
+    .ng-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .ng-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ng-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-box.contain {
+      background: var(--surface-2);
+    }
+
+    .photo-box.contain img {
+      object-fit: contain;
+      background: var(--surface-2);
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: var(--surface-2);
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .photo-placeholder strong {
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .photo-caption {
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: 2px;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .review-author strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .review-author span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reviews-more {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .loc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .loc-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .loc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .loc-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .loc-placeholder strong {
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .loc-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .loc-body h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .loc-meta {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .loc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .slider-wrap {
+      margin-top: 26px;
+    }
+
+    .slider-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      max-height: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .slider-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .slider-slide.is-active {
+      display: block;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      z-index: 5;
+    }
+
+    .slider-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .slider-prev { left: 12px; }
+    .slider-next { right: 12px; }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(150, 150, 150, 0.45);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .slider-dot.is-active {
+      background: var(--accent);
+      transform: scale(1.25);
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .footer-links a {
+      pointer-events: auto;
+      cursor: pointer;
+      position: relative;
+      z-index: 3;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .hero-grid,
+      .ng-grid,
+      .gallery-grid,
+      .reviews-grid,
+      .locations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat strong {
+        font-size: 18px;
+      }
+
+      .slider-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        Псковские пончики
+      </div>
+      <nav class="nav">
+        <a href="#ny">Новый год</a>
+        <a href="#photo">Фото</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#points">Точки</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
+        <button class="btn btn-outline btn-sm" id="themeToggle" type="button" aria-label="Переключить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Псков · две точки</span>
+          <h1>Пончики, за которыми возвращаются</h1>
+          <p class="hero-desc">Свежие, с начинкой на выбор. Можно взять с собой или съесть на месте. Меню на витрине — на сайте адрес, фото и кнопка написать.</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="mailto:aspskov@gmail.com">Написать</a>
+            <a class="btn btn-outline" href="#points">Две точки</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>5.0</strong><span>рейтинг на картах</span></div>
+            <div class="stat"><strong>1100+</strong><span>оценок на Некрасова</span></div>
+            <div class="stat"><strong>2</strong><span>адреса в городе</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком">
+        </div>
+      </div>
+    </section>
+
+    <section id="ny">
+      <div class="container">
+        <div class="section-head">
+          <h2>К 2 декабря — новогодние украшения</h2>
+          <p>Эти кадры встанут первыми. Снимать после декора: гирлянды, витрина, атмосфера внутри. С телефона нормально.</p>
+        </div>
+        <div class="ng-banner">
+          <strong>Пока пустые места</strong> — сюда ваши фото. Ниже — что именно снять.
+        </div>
+        <div class="ng-grid">
+          <div class="ng-card">
+            <div>
+              <strong>Некрасова · внутри НГ</strong>
+              <span>Гирлянды, зал, атмосфера</span>
+            </div>
+            <span class="ng-tag">Новый год</span>
+          </div>
+          <div class="ng-card">
+            <div>
+              <strong>Рижский · внутри НГ</strong>
+              <span>Украшения второй точки</span>
+            </div>
+            <span class="ng-tag">Новый год</span>
+          </div>
+          <div class="ng-card">
+            <div>
+              <strong>Витрина с игрушками</strong>
+              <span>Пончики + декор, без ценников</span>
+            </div>
+            <span class="ng-tag">Новый год</span>
+          </div>
+          <div class="ng-card">
+            <div>
+              <strong>Вывеска с гирляндой</strong>
+              <span>Фасад вечером или днём</span>
+            </div>
+            <span class="ng-tag">Новый год</span>
+          </div>
+          <div class="ng-card">
+            <div>
+              <strong>Пончики на фоне декора</strong>
+              <span>Крупно, гирлянды сзади</span>
+            </div>
+            <span class="ng-tag">Новый год</span>
+          </div>
+          <div class="ng-card">
+            <div>
+              <strong>Окно / вход с улицы</strong>
+              <span>Чтобы было видно, что внутри праздник</span>
+            </div>
+            <span class="ng-tag">Новый год</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="photo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как это выглядит</h2>
+          <p>Фасады двух точек и свежая продукция — без меню и ценников.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17">
+            </div>
+            <div class="photo-caption">Некрасова, 17 · фасад</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
+            </div>
+            <div class="photo-caption">Рижский пр., 16 · фасад</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком">
+            </div>
+            <div class="photo-caption">Пончики в пудре и кофе</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/product-2.jpg" alt="Румяные пончики крупным планом">
+            </div>
+            <div class="photo-caption">Горячие пончики с пылу с жару</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/product-3.jpg" alt="Сет пончиков с тёмным напитком">
+            </div>
+            <div class="photo-caption">Пончики и ягодный морс</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/product-4.jpg" alt="Пончики с кофейным напитком">
+            </div>
+            <div class="photo-caption">Пончики и какао</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/nekrasova-donut.jpg" alt="Пончик в сахарной пудре с кофе, Некрасова, 17">
+            </div>
+            <div class="photo-caption">Пончик с пудрой и кофе навынос</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/nekrasova-snack.jpg" alt="Выпечка с начинкой и кофе, Некрасова, 17">
+            </div>
+            <div class="photo-caption">Сытный блинчик и кофе</div>
+          </article>
+          <article class="photo-card">
+            <div class="photo-box">
+              <img src="images/nekrasova-drink.jpg" alt="Блинчик и морс, Некрасова, 17">
+            </div>
+            <div class="photo-caption">Блинчики с джемом, сметаной и морс</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Что говорят гости</h2>
+          <p>Рейтинг 5.0 на Яндекс Картах · более 1 100 оценок</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">«Самые вкусные пончики в Пскове! Жарят прямо при тебе, горячие, воздушные, внутри много сгущёнки. Заходим каждый раз, когда гуляем в центре».</p>
+            </div>
+            <div class="review-author">
+              <strong>Анна К.</strong>
+              <span>Яндекс Карты · Некрасова, 17</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">«Отлично, что открылись на Рижском! Беру с варёной сгущёнкой и горячий кофе навынос — порция большая, тесто не жирное, готовят за пару минут».</p>
+            </div>
+            <div class="review-author">
+              <strong>Дмитрий М.</strong>
+              <span>Яндекс Карты · Рижский пр., 16</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">«Легендарное место, за которым всегда стоит очередь, но движется она очень быстро. Пончики с пылу с жару и в сахарной пудре — вкус детства».</p>
+            </div>
+            <div class="review-author">
+              <strong>Елена С.</strong>
+              <span>Яндекс Карты · Некрасова, 17</span>
+            </div>
+          </article>
+        </div>
+        <div class="reviews-more">
+          <!-- Вставить прямую ссылку на Яндекс Карты -->
+          <a class="btn btn-outline" href="#">Читать все отзывы на Яндекс Картах ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="points">
+      <div class="container">
+        <div class="section-head">
+          <h2>Куда приехать</h2>
+          <p>Каждая точка — на своей карте. Улицу видно сразу.</p>
+        </div>
+        <div class="locations-grid">
+          <article class="loc-card">
+            <div class="loc-media">
+              <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17">
+            </div>
+            <div class="loc-body">
+              <h3>Некрасова, 17</h3>
+              <p class="loc-meta">Центр · Ежедневно 09:00–21:00. Навынос и на месте.</p>
+              <div class="loc-actions">
+                <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
+                <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
+                <button class="btn btn-outline btn-sm" type="button" data-map="images/map-nekrasova.png">Схема проезда</button>
+              </div>
+            </div>
+          </article>
+          <article class="loc-card">
+            <div class="loc-media">
+              <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
+            </div>
+            <div class="loc-body">
+              <h3>Рижский пр., 16</h3>
+              <p class="loc-meta">ТК «Рижский» · Ежедневно 09:00–20:00. Навынос и на месте.</p>
+              <div class="loc-actions">
+                <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
+                <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
+                <button class="btn btn-outline btn-sm" type="button" data-map="images/map-rizhsky.png">Схема проезда</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-box" id="ppSlider">
+            <img class="slider-slide is-active" src="images/product-1.jpg" alt="Пончики в пудре">
+            <img class="slider-slide" src="images/product-2.jpg" alt="Румяные пончики">
+            <img class="slider-slide" src="images/product-3.jpg" alt="Сет пончиков">
+            <img class="slider-slide" src="images/product-4.jpg" alt="Пончики и кофе">
+            <img class="slider-slide" src="images/nekrasova-donut.jpg" alt="Пончик в сахарной пудре с кофе">
+            <img class="slider-slide" src="images/nekrasova-snack.jpg" alt="Выпечка с начинкой и кофе">
+            <button type="button" class="slider-btn slider-prev" id="ppPrev" aria-label="Назад">‹</button>
+            <button type="button" class="slider-btn slider-next" id="ppNext" aria-label="Вперёд">›</button>
+          </div>
+          <div class="slider-dots" id="ppDots"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>Псковские пончики · Некрасова, 17 · Рижский пр., 16</div>
+      <div class="footer-links">
+        <a class="btn btn-outline btn-sm" href="mailto:aapskov@gmail.com">aapskov@gmail.com</a>
+        <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="mapModal">
+    <div class="modal-content">
+      <button class="modal-close" id="mapModalClose" type="button" aria-label="Закрыть">×</button>
+      <img id="mapModalImg" alt="Схема проезда">
+    </div>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+    });
+
+    const slides = Array.from(document.querySelectorAll('.slider-slide'));
+    const dotsContainer = document.getElementById('ppDots');
+    const prevBtn = document.getElementById('ppPrev');
+    const nextBtn = document.getElementById('ppNext');
+    let currentIdx = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot' + (idx === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Слайд ' + (idx + 1));
+      dot.addEventListener('click', () => showSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.querySelectorAll('.slider-dot'));
+
+    function showSlide(index) {
+      currentIdx = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === currentIdx));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === currentIdx));
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(currentIdx - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentIdx + 1));
+
+    let touchStartX = 0;
+    const sliderBox = document.getElementById('ppSlider');
+    sliderBox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    sliderBox.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        showSlide(diff < 0 ? currentIdx + 1 : currentIdx - 1);
+      }
+    }, { passive: true });
+
+    const mapModal = document.getElementById('mapModal');
+    const mapModalImg = document.getElementById('mapModalImg');
+    const mapModalClose = document.getElementById('mapModalClose');
+
+    document.querySelectorAll('[data-map]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mapModalImg.src = btn.getAttribute('data-map');
+        mapModal.classList.add('is-open');
+      });
+    });
+
+    function closeMapModal() {
+      mapModal.classList.remove('is-open');
+      mapModalImg.src = '';
+    }
+
+    mapModalClose.addEventListener('click', closeMapModal);
+    mapModal.addEventListener('click', (e) => {
+      if (e.target === mapModal) closeMapModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMapModal();
+    });
+  </script>
+</body>
+</html>
