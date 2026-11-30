@@ -81,7 +81,10 @@
 
     html[data-theme="light"] .photo-card,
     html[data-theme="light"] .loc-card,
-    html[data-theme="light"] .ng-card {
+    html[data-theme="light"] .ng-card,
+    html[data-theme="light"] .video-slot,
+    html[data-theme="light"] .qr-block,
+    html[data-theme="light"] .fillings-banner {
       background: rgba(255, 252, 248, 0.8);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -98,6 +101,8 @@
     html[data-theme="light"] .photo-card:hover,
     html[data-theme="light"] .loc-card:hover,
     html[data-theme="light"] .ng-card:hover,
+    html[data-theme="light"] .video-slot:hover,
+    html[data-theme="light"] .qr-block:hover,
     html[data-theme="light"] .hero-media:hover,
     html[data-theme="light"] .slider-box:hover {
       border-color: rgba(255, 255, 255, 1);
@@ -756,6 +761,100 @@
       z-index: 3;
     }
 
+    .fillings-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .video-slot {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .video-slot p {
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .qr-block {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .qr-block img {
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      display: block;
+    }
+
+    .qr-block h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .qr-block p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-legal {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 28px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .footer-legal p {
+      margin: 0;
+    }
+
+    .footer-legal strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
     .modal-backdrop {
       display: none !important;
       visibility: hidden;
@@ -875,7 +974,9 @@
       .ng-grid,
       .gallery-grid,
       .reviews-grid,
-      .locations-grid {
+      .locations-grid,
+      .video-grid,
+      .footer-legal {
         grid-template-columns: 1fr;
       }
 
@@ -894,6 +995,11 @@
       }
     }
   </style>
+<meta property="og:title" content="Сайт для кондитерской">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/images/og.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Сайт для кондитерской", "address": "Сайт для кондитерской"}</script>
 </head>
 <body>
   <div class="mesh-layer" aria-hidden="true">
@@ -910,7 +1016,7 @@
         Псковские пончики
       </div>
       <nav class="nav">
-        <a href="#ny">Новый год</a>
+        <a href="#video">Как готовим</a>
         <a href="#photos">Фото</a>
         <a href="#reviews">Отзывы</a>
         <a href="#points">Точки</a>
@@ -931,7 +1037,7 @@
         <div>
           <span class="eyebrow">Псков · два ресторана</span>
           <h1>Пончики, за которыми возвращаются</h1>
-          <p class="hero-desc">Свежие, с начинкой на выбор. Можно взять с собой или съесть на месте. Меню на витрине — на сайте адрес, фото и кнопка написать.</p>
+          <p class="hero-desc">Свежие, с начинкой на выбор. 15 разных кондитерских начинок, ежедневно! Выбор из 6! Можно взять с собой или съесть на месте. Меню на витрине — на сайте адрес, фото и кнопка написать.</p>
           <div class="hero-btns">
             <a class="btn btn-primary" href="mailto:aspskov@gmail.com">Написать</a>
             <a class="btn btn-outline" href="#points">Два ресторана</a>
@@ -948,57 +1054,37 @@
       </div>
     </section>
 
-    <section id="ny">
+    <section id="video">
       <div class="container">
         <div class="section-head">
-          <h2>К 2 декабря — новогодние украшения</h2>
-          <p>Эти кадры встанут первыми. Снимать после декора: гирлянды, витрина, атмосфера внутри. С телефона нормально.</p>
+          <h2>Как готовим</h2>
+          <p>Короткие ролики с кухни. Пока места под видео — как пришлёте файлы, встанут сюда.</p>
         </div>
-        <div class="ng-banner">
-          <strong>Пока пустые места</strong> — сюда ваши фото. Ниже — что именно снять.
+        <div class="fillings-banner">15 разных кондитерских начинок, ежедневно! Выбор из 6!</div>
+        <div class="video-grid">
+          <article class="video-slot">
+            <div class="video-frame">Место под видео</div>
+            <p>Как делаем тесто</p>
+          </article>
+          <article class="video-slot">
+            <div class="video-frame">Место под видео</div>
+            <p>Как печем пончики на аппарате</p>
+          </article>
+          <article class="video-slot">
+            <div class="video-frame">Место под видео</div>
+            <p>Как печем блины</p>
+          </article>
+          <article class="video-slot">
+            <div class="video-frame">Место под видео</div>
+            <p>Сэндвич</p>
+          </article>
         </div>
-        <div class="ng-grid">
-          <div class="ng-card">
-            <div>
-              <strong>Некрасова · внутри НГ</strong>
-              <span>Гирлянды, зал, атмосфера</span>
-            </div>
-            <span class="ng-tag">Новый год</span>
-          </div>
-          <div class="ng-card">
-            <div>
-              <strong>Рижский · внутри НГ</strong>
-              <span>Украшения второй точки</span>
-            </div>
-            <span class="ng-tag">Новый год</span>
-          </div>
-          <div class="ng-card">
-            <div>
-              <strong>Витрина с игрушками</strong>
-              <span>Пончики + декор, без ценников</span>
-            </div>
-            <span class="ng-tag">Новый год</span>
-          </div>
-          <div class="ng-card">
-            <div>
-              <strong>Вывеска с гирляндой</strong>
-              <span>Фасад вечером или днём</span>
-            </div>
-            <span class="ng-tag">Новый год</span>
-          </div>
-          <div class="ng-card">
-            <div>
-              <strong>Пончики на фоне декора</strong>
-              <span>Крупно, гирлянды сзади</span>
-            </div>
-            <span class="ng-tag">Новый год</span>
-          </div>
-          <div class="ng-card">
-            <div>
-              <strong>Окно / вход с улицы</strong>
-              <span>Чтобы было видно, что внутри праздник</span>
-            </div>
-            <span class="ng-tag">Новый год</span>
+        <div class="qr-block">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=https%3A%2F%2Fvk.com%2Fclub101041099" width="160" height="160" alt="QR-код на группу ВКонтакте">
+          <div>
+            <h3>Подписка</h3>
+            <p>Наведите камеру на QR или откройте группу — новости, фото и обновления.</p>
+            <a class="btn btn-primary btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">Подписаться ВКонтакте</a>
           </div>
         </div>
       </div>
@@ -1142,11 +1228,33 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>Псковские пончики · Некрасова, 17 · Рижский пр., 16</div>
-      <div class="footer-links">
-        <a class="btn btn-outline btn-sm" href="mailto:aapskov@gmail.com">aapskov@gmail.com</a>
-        <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВКонтакте</a>
+    <div class="container">
+      <div class="footer-inner">
+        <div>Псковские пончики · Некрасова, 17 · Рижский пр., 16</div>
+        <div class="footer-links">
+          <a class="btn btn-outline btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
+          <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВКонтакте</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>
+          <strong>ИП Александров Алексей Александрович</strong><br>
+          ИНН: 720306538704<br>
+          ОГРНИП: 315602700011300<br>
+          Дата регистрации: 31 августа 2015 года
+        </p>
+        <p>
+          <strong>Фактический адрес</strong><br>
+          180002, Псковская обл., г. Псков,<br>
+          пр-т Рижский д. 16
+        </p>
+        <p>
+          <strong>Расчётный счёт</strong><br>
+          4080 2810 4510 0000 2104<br>
+          БИК: 044705615<br>
+          Корреспондентский счёт: 30101810300000000615<br>
+          Банк: ПАО Сбербанк Мурманское отделение N 8627
+        </p>
       </div>
     </div>
   </footer>
@@ -1393,5 +1501,6 @@
       requestAnimationFrame(syncMeshTheme);
     });
   </script>
+<iframe title="Карта" src="https://yandex.ru/map-widget/v1/?text=%D0%9D%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BE%D0%B2%D0%B0%2C%20%D0%B4%D0%BE%D0%BC%2017%20" width="100%" height="320" style="border:0;max-width:100%" loading="lazy"></iframe>
 </body>
 </html>
