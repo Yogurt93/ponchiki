@@ -837,31 +837,6 @@
       font-size: 14px;
     }
 
-    .map-block {
-      margin-top: 28px;
-    }
-
-    .map-switch {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .map-embed {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .map-embed iframe {
-      width: 100%;
-      height: 360px;
-      border: 0;
-      display: block;
-    }
-
     .footer-legal {
       margin-top: 18px;
       display: grid;
@@ -1042,10 +1017,6 @@
 
       .qr-block > div {
         width: 100%;
-      }
-
-      .map-embed iframe {
-        height: 280px;
       }
     }
   </style>
@@ -1264,16 +1235,6 @@
           <div class="slider-dots" id="ppDots"></div>
         </div>
 
-        <div class="map-block">
-          <div class="map-switch">
-            <button class="btn btn-primary btn-sm" type="button" data-map-src="https://yandex.ru/map-widget/v1/?ll=28.340590%2C57.814624&amp;z=16&amp;pt=28.340590,57.814624,pm2rdm" data-map-title="Некрасова, 17">Некрасова, 17</button>
-            <button class="btn btn-outline btn-sm" type="button" data-map-src="https://yandex.ru/map-widget/v1/?ll=28.314835%2C57.817030&amp;z=16&amp;pt=28.314835,57.817030,pm2rdm" data-map-title="Рижский пр., 16">Рижский пр., 16</button>
-          </div>
-          <div class="map-embed">
-            <iframe id="pointsMap" title="Карта: Некрасова, 17" src="https://yandex.ru/map-widget/v1/?ll=28.340590%2C57.814624&amp;z=16&amp;pt=28.340590,57.814624,pm2rdm" loading="lazy"></iframe>
-          </div>
-        </div>
-
         <div class="qr-block">
           <img src="./images/qr-vk.png" width="160" height="160" alt="QR-код на группу ВКонтакте">
           <div>
@@ -1408,18 +1369,6 @@
     mapModalClose.addEventListener('click', closeMapModal);
     mapModal.addEventListener('click', (e) => {
       if (e.target === mapModal) closeMapModal();
-    });
-
-    const pointsMap = document.getElementById('pointsMap');
-    document.querySelectorAll('[data-map-src]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        pointsMap.src = btn.getAttribute('data-map-src');
-        pointsMap.title = 'Карта: ' + (btn.getAttribute('data-map-title') || '');
-        document.querySelectorAll('[data-map-src]').forEach((b) => {
-          b.classList.toggle('btn-primary', b === btn);
-          b.classList.toggle('btn-outline', b !== btn);
-        });
-      });
     });
 
     const kitchenVideos = Array.from(document.querySelectorAll('#video video'));
