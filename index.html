@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Псковские пончики — два ресторана в Пскове</title>
+  <title>Псковские пончики — два павильона в Пскове</title>
   <link rel="stylesheet" href="assets/vendor/aura-glow.css">
   <style>
     :root {
@@ -782,29 +782,25 @@
 
     .video-slot {
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
     }
 
     .video-frame {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
-      padding: 16px;
+      aspect-ratio: 3 / 4;
+      max-height: 560px;
+      background: #120d0a;
+      overflow: hidden;
+      position: relative;
     }
 
-    .video-slot p {
-      margin: 0;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .qr-block {
@@ -817,6 +813,7 @@
       align-items: center;
       gap: 22px;
       flex-wrap: wrap;
+      box-shadow: 0 0 40px rgba(232, 93, 63, 0.18);
     }
 
     .qr-block img {
@@ -824,8 +821,9 @@
       height: 160px;
       border-radius: 12px;
       background: #fff;
-      padding: 8px;
+      padding: 10px;
       display: block;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.14);
     }
 
     .qr-block h3 {
@@ -837,6 +835,31 @@
       margin: 0 0 14px;
       color: var(--muted);
       font-size: 14px;
+    }
+
+    .map-block {
+      margin-top: 28px;
+    }
+
+    .map-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .map-embed {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      display: block;
     }
 
     .footer-legal {
@@ -1007,13 +1030,30 @@
       .footer-legal {
         font-size: 13px;
       }
+
+      .video-frame {
+        max-height: 70vh;
+      }
+
+      .qr-block {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .qr-block > div {
+        width: 100%;
+      }
+
+      .map-embed iframe {
+        height: 280px;
+      }
     }
   </style>
-<meta property="og:title" content="Сайт для кондитерской">
+<meta property="og:title" content="Псковские пончики — два павильона в Пскове">
 <meta property="og:type" content="website">
 <meta property="og:image" content="./assets/images/og.webp">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Сайт для кондитерской", "address": "Сайт для кондитерской"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Псковские пончики","url":"https://yogurt93.github.io/ponchiki/","address":[{"@type":"PostalAddress","streetAddress":"ул. Некрасова, 17","addressLocality":"Псков","addressCountry":"RU"},{"@type":"PostalAddress","streetAddress":"Рижский проспект, 16","addressLocality":"Псков","addressCountry":"RU"}]}</script>
 </head>
 <body>
   <div class="mesh-layer" aria-hidden="true">
@@ -1049,12 +1089,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Псков · два ресторана</span>
+          <span class="eyebrow">Псков · два павильона</span>
           <h1>Пончики, за которыми возвращаются</h1>
-          <p class="hero-desc">Свежие, с начинкой на выбор. 15 разных кондитерских начинок, ежедневно! Выбор из 6! Можно взять с собой или съесть на месте. Меню на витрине — на сайте адрес, фото и кнопка написать.</p>
+          <p class="hero-desc">Свежая выпечка каждый день. В меню 15 видов начинок — всегда есть из чего выбрать. Можно взять с собой или съесть на месте. На сайте — адреса, фото и кнопка написать.</p>
           <div class="hero-btns">
             <a class="btn btn-primary" href="mailto:aspskov@gmail.com">Написать</a>
-            <a class="btn btn-outline" href="#points">Два ресторана</a>
+            <a class="btn btn-outline" href="#points">Два павильона</a>
           </div>
           <div class="stats">
             <div class="stat"><strong>5.0</strong><span>рейтинг на картах</span></div>
@@ -1071,35 +1111,21 @@
     <section id="video">
       <div class="container">
         <div class="section-head">
-          <h2>Как готовим</h2>
-          <p>Короткие ролики с кухни. Пока места под видео — как пришлёте файлы, встанут сюда.</p>
+          <h2>Как мы готовим</h2>
+          <p>Короткие ролики с кухни: замес теста и выпечка пончиков.</p>
         </div>
-        <div class="fillings-banner">15 разных кондитерских начинок, ежедневно! Выбор из 6!</div>
+        <div class="fillings-banner">15 видов свежих начинок каждый день</div>
         <div class="video-grid">
           <article class="video-slot">
-            <div class="video-frame">Место под видео</div>
-            <p>Как делаем тесто</p>
+            <div class="video-frame">
+              <video src="./videos/testo.mp4" playsinline muted loop preload="metadata" controls></video>
+            </div>
           </article>
           <article class="video-slot">
-            <div class="video-frame">Место под видео</div>
-            <p>Как печем пончики на аппарате</p>
+            <div class="video-frame">
+              <video src="./videos/gotovka.mp4" playsinline muted loop preload="metadata" controls></video>
+            </div>
           </article>
-          <article class="video-slot">
-            <div class="video-frame">Место под видео</div>
-            <p>Как печем блины</p>
-          </article>
-          <article class="video-slot">
-            <div class="video-frame">Место под видео</div>
-            <p>Сэндвич</p>
-          </article>
-        </div>
-        <div class="qr-block">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&amp;data=https%3A%2F%2Fvk.com%2Fclub101041099" width="160" height="160" alt="QR-код на группу ВКонтакте">
-          <div>
-            <h3>Подписка</h3>
-            <p>Наведите камеру на QR или откройте группу — новости, фото и обновления.</p>
-            <a class="btn btn-primary btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">Подписаться ВКонтакте</a>
-          </div>
         </div>
       </div>
     </section>
@@ -1175,7 +1201,7 @@
         </div>
         <div class="reviews-more">
           <!-- Вставить прямую ссылку на Яндекс Карты -->
-          <a class="btn btn-outline" href="#">Читать все отзывы на Яндекс Картах ↗</a>
+          <a class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%9F%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%87%D0%B8%D0%BA%D0%B8%20%D0%9D%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BE%D0%B2%D0%B0%2017" target="_blank" rel="noopener">Читать все отзывы на Яндекс Картах ↗</a>
         </div>
       </div>
     </section>
@@ -1236,6 +1262,25 @@
           </div>
           </glow-card>
           <div class="slider-dots" id="ppDots"></div>
+        </div>
+
+        <div class="map-block">
+          <div class="map-switch">
+            <button class="btn btn-primary btn-sm" type="button" data-map-src="https://yandex.ru/map-widget/v1/?ll=28.340590%2C57.814624&amp;z=16&amp;pt=28.340590,57.814624,pm2rdm" data-map-title="Некрасова, 17">Некрасова, 17</button>
+            <button class="btn btn-outline btn-sm" type="button" data-map-src="https://yandex.ru/map-widget/v1/?ll=28.314835%2C57.817030&amp;z=16&amp;pt=28.314835,57.817030,pm2rdm" data-map-title="Рижский пр., 16">Рижский пр., 16</button>
+          </div>
+          <div class="map-embed">
+            <iframe id="pointsMap" title="Карта: Некрасова, 17" src="https://yandex.ru/map-widget/v1/?ll=28.340590%2C57.814624&amp;z=16&amp;pt=28.340590,57.814624,pm2rdm" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="qr-block">
+          <img src="./images/qr-vk.png" width="160" height="160" alt="QR-код на группу ВКонтакте">
+          <div>
+            <h3>Группа ВКонтакте</h3>
+            <p>Наведите камеру на QR — новости, фото и обновления.</p>
+            <a class="btn btn-primary btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">Открыть ВКонтакте</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1364,6 +1409,41 @@
     mapModal.addEventListener('click', (e) => {
       if (e.target === mapModal) closeMapModal();
     });
+
+    const pointsMap = document.getElementById('pointsMap');
+    document.querySelectorAll('[data-map-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pointsMap.src = btn.getAttribute('data-map-src');
+        pointsMap.title = 'Карта: ' + (btn.getAttribute('data-map-title') || '');
+        document.querySelectorAll('[data-map-src]').forEach((b) => {
+          b.classList.toggle('btn-primary', b === btn);
+          b.classList.toggle('btn-outline', b !== btn);
+        });
+      });
+    });
+
+    const kitchenVideos = Array.from(document.querySelectorAll('#video video'));
+    kitchenVideos.forEach((video) => {
+      video.addEventListener('mouseenter', () => video.play().catch(() => {}));
+      video.addEventListener('mouseleave', () => {
+        if (!video.dataset.inView) video.pause();
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+            video.dataset.inView = '1';
+            video.play().catch(() => {});
+          } else {
+            delete video.dataset.inView;
+            video.pause();
+          }
+        });
+      }, { threshold: [0.45] });
+      kitchenVideos.forEach((video) => io.observe(video));
+    }
 
     const galleries = {
       nekrasova: {
@@ -1515,8 +1595,5 @@
       requestAnimationFrame(syncMeshTheme);
     });
   </script>
-  <div class="container">
-    <iframe title="Карта" src="https://yandex.ru/map-widget/v1/?text=%D0%9D%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BE%D0%B2%D0%B0%2C%20%D0%B4%D0%BE%D0%BC%2017%20" width="100%" height="320" style="border:0;max-width:100%;border-radius:16px" loading="lazy"></iframe>
-  </div>
 </body>
 </html>
