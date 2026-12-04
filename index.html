@@ -83,6 +83,7 @@
     html[data-theme="light"] .loc-card,
     html[data-theme="light"] .ng-card,
     html[data-theme="light"] .video-slot,
+    html[data-theme="light"] .video-wide,
     html[data-theme="light"] .qr-block,
     html[data-theme="light"] .fillings-banner {
       background: rgba(255, 252, 248, 0.8);
@@ -102,6 +103,7 @@
     html[data-theme="light"] .loc-card:hover,
     html[data-theme="light"] .ng-card:hover,
     html[data-theme="light"] .video-slot:hover,
+    html[data-theme="light"] .video-wide:hover,
     html[data-theme="light"] .qr-block:hover,
     html[data-theme="light"] .hero-media:hover,
     html[data-theme="light"] .slider-box:hover {
@@ -774,6 +776,29 @@
       font-weight: 700;
     }
 
+    .video-wide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .video-frame-wide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #120d0a;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-frame-wide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1090,9 +1115,14 @@
       <div class="container">
         <div class="section-head">
           <h2>Как мы готовим</h2>
-          <p>Короткие ролики с кухни: замес теста, выпечка пончиков и блины.</p>
+          <p>Короткие ролики с кухни и новогодняя атмосфера.</p>
         </div>
         <div class="fillings-banner">15 видов свежих начинок каждый день</div>
+        <article class="video-wide">
+          <div class="video-frame-wide">
+            <video src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
+          </div>
+        </article>
         <div class="video-grid">
           <article class="video-slot">
             <div class="video-frame">
@@ -1106,7 +1136,7 @@
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video src="./videos/newyear.mp4" playsinline muted loop preload="metadata" controls></video>
             </div>
           </article>
         </div>
