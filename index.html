@@ -82,6 +82,7 @@
     html[data-theme="light"] .photo-card,
     html[data-theme="light"] .loc-card,
     html[data-theme="light"] .ng-card,
+    html[data-theme="light"] .ny-card,
     html[data-theme="light"] .video-slot,
     html[data-theme="light"] .video-wide,
     html[data-theme="light"] .qr-block,
@@ -102,6 +103,7 @@
     html[data-theme="light"] .photo-card:hover,
     html[data-theme="light"] .loc-card:hover,
     html[data-theme="light"] .ng-card:hover,
+    html[data-theme="light"] .ny-card:hover,
     html[data-theme="light"] .video-slot:hover,
     html[data-theme="light"] .video-wide:hover,
     html[data-theme="light"] .qr-block:hover,
@@ -780,8 +782,51 @@
       padding: 8px 0 12px;
     }
 
-    .video-top .video-wide {
-      margin-bottom: 0;
+    .ny-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid rgba(232, 184, 92, 0.28);
+      border-radius: 20px;
+      padding: 22px 24px;
+      overflow: hidden;
+      box-shadow: 0 0 36px rgba(232, 184, 92, 0.12);
+    }
+
+    .ny-copy h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .ny-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 460px;
+    }
+
+    .ny-media {
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      max-height: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #120d0a;
+      border: 1px solid rgba(232, 184, 92, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .ny-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .video-wide {
@@ -1019,12 +1064,28 @@
 
       .hero-grid,
       .ng-grid,
+      .ny-card,
       .gallery-grid,
       .reviews-grid,
       .locations-grid,
       .video-grid,
       .footer-legal {
         grid-template-columns: 1fr;
+      }
+
+      .ny-card {
+        gap: 18px;
+        padding: 18px;
+        text-align: center;
+      }
+
+      .ny-copy p {
+        max-width: none;
+      }
+
+      .ny-media {
+        max-width: 260px;
+        max-height: 62vh;
       }
 
       .stats {
@@ -1121,8 +1182,13 @@
 
     <section class="video-top" aria-label="Новогодняя атмосфера">
       <div class="container">
-        <article class="video-wide">
-          <div class="video-frame-wide">
+        <article class="ny-card">
+          <div class="ny-copy">
+            <span class="eyebrow">Сезон · уют в павильонах</span>
+            <h2>Новогодняя атмосфера в наших павильонах</h2>
+            <p>Гирлянды, тёплый свет и горячие пончики — загляните в гости на Некрасова и Рижский проспект.</p>
+          </div>
+          <div class="ny-media">
             <video src="./videos/newyear.mp4" playsinline muted loop preload="metadata" controls></video>
           </div>
         </article>
