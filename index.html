@@ -881,6 +881,11 @@
       display: block;
     }
 
+    .video-frame video.video-landscape {
+      object-fit: contain;
+      background: #120d0a;
+    }
+
     .qr-block {
       margin-top: 28px;
       background: var(--surface);
@@ -1215,7 +1220,7 @@
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video class="video-landscape" src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
             </div>
           </article>
         </div>
@@ -1254,42 +1259,36 @@
           <p>Рейтинг 5.0 на Яндекс Картах · более 1 100 оценок</p>
         </div>
         <div class="reviews-grid">
-          <glow-card variant="border">
-            <article class="review-card">
-              <div>
-                <div class="stars">★★★★★</div>
-                <p class="review-text">«Отличные пончики, вкусный кофе. Небольшое и очень приятное кафе: вкусно, чисто, быстрое обслуживание. Рекомендую для быстрого перекуса».</p>
-              </div>
-              <div class="review-author">
-                <strong>Наталья</strong>
-                <span>Яндекс Карты · Некрасова, 17</span>
-              </div>
-            </article>
-          </glow-card>
-          <glow-card variant="border">
-            <article class="review-card">
-              <div>
-                <div class="stars">★★★★★</div>
-                <p class="review-text">«Одно из любимых заведений этого города. Пончики просто супер, персонал самый добрый и отзывчивый. Готовят быстро и вкусно. Всегда очень чисто и приятно там находиться».</p>
-              </div>
-              <div class="review-author">
-                <strong>Карина Т.</strong>
-                <span>Яндекс Карты · Рижский пр., 16</span>
-              </div>
-            </article>
-          </glow-card>
-          <glow-card variant="border">
-            <article class="review-card">
-              <div>
-                <div class="stars">★★★★★</div>
-                <p class="review-text">«Здесь самые вкусные горячие пончики в Пскове! Были с подругой, пончики приготовили прямо при нас. Самые вкусные с шоколадом и сгущёнкой».</p>
-              </div>
-              <div class="review-author">
-                <strong>Елизавета Ш.</strong>
-                <span>Яндекс Карты · Некрасова, 17</span>
-              </div>
-            </article>
-          </glow-card>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">«Отличные пончики, вкусный кофе. Небольшое и очень приятное кафе: вкусно, чисто, быстрое обслуживание. Рекомендую для быстрого перекуса».</p>
+            </div>
+            <div class="review-author">
+              <strong>Наталья</strong>
+              <span>Яндекс Карты · Некрасова, 17</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">«Одно из любимых заведений этого города. Пончики просто супер, персонал самый добрый и отзывчивый. Готовят быстро и вкусно. Всегда очень чисто и приятно там находиться».</p>
+            </div>
+            <div class="review-author">
+              <strong>Карина Т.</strong>
+              <span>Яндекс Карты · Рижский пр., 16</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="review-text">«Здесь самые вкусные горячие пончики в Пскове! Были с подругой, пончики приготовили прямо при нас. Самые вкусные с шоколадом и сгущёнкой».</p>
+            </div>
+            <div class="review-author">
+              <strong>Елизавета Ш.</strong>
+              <span>Яндекс Карты · Некрасова, 17</span>
+            </div>
+          </article>
         </div>
         <div class="reviews-more">
           <a class="btn btn-outline" href="https://yandex.ru/maps/org/pskovskiye_ponchiki/160277969623/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс Картах ↗</a>
