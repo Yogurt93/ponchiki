@@ -776,6 +776,14 @@
       font-weight: 700;
     }
 
+    .video-top {
+      padding: 8px 0 12px;
+    }
+
+    .video-top .video-wide {
+      margin-bottom: 0;
+    }
+
     .video-wide {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1111,18 +1119,23 @@
       </div>
     </section>
 
+    <section class="video-top" aria-label="Новогодняя атмосфера">
+      <div class="container">
+        <article class="video-wide">
+          <div class="video-frame-wide">
+            <video src="./videos/newyear.mp4" playsinline muted loop preload="metadata" controls></video>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="video">
       <div class="container">
         <div class="section-head">
           <h2>Как мы готовим</h2>
-          <p>Короткие ролики с кухни и новогодняя атмосфера.</p>
+          <p>Короткие ролики с кухни.</p>
         </div>
         <div class="fillings-banner">15 видов свежих начинок каждый день</div>
-        <article class="video-wide">
-          <div class="video-frame-wide">
-            <video src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
-          </div>
-        </article>
         <div class="video-grid">
           <article class="video-slot">
             <div class="video-frame">
@@ -1136,7 +1149,7 @@
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/newyear.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
             </div>
           </article>
         </div>
@@ -1413,7 +1426,7 @@
       if (e.target === mapModal) closeMapModal();
     });
 
-    const kitchenVideos = Array.from(document.querySelectorAll('#video video'));
+    const kitchenVideos = Array.from(document.querySelectorAll('main video'));
     kitchenVideos.forEach((video) => {
       video.addEventListener('mouseenter', () => video.play().catch(() => {}));
       video.addEventListener('mouseleave', () => {
