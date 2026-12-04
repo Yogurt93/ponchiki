@@ -776,7 +776,7 @@
 
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -964,6 +964,12 @@
       font-size: 13px;
     }
 
+    @media (max-width: 1024px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       .container {
         padding-left: max(24px, env(safe-area-inset-left));
@@ -1008,6 +1014,7 @@
 
       .video-frame {
         max-height: 70vh;
+        aspect-ratio: 3 / 4;
       }
 
       .qr-block {
@@ -1083,7 +1090,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Как мы готовим</h2>
-          <p>Короткие ролики с кухни: замес теста и выпечка пончиков.</p>
+          <p>Короткие ролики с кухни: замес теста, выпечка пончиков и блины.</p>
         </div>
         <div class="fillings-banner">15 видов свежих начинок каждый день</div>
         <div class="video-grid">
@@ -1095,6 +1102,11 @@
           <article class="video-slot">
             <div class="video-frame">
               <video src="./videos/gotovka.mp4" playsinline muted loop preload="metadata" controls></video>
+            </div>
+          </article>
+          <article class="video-slot">
+            <div class="video-frame">
+              <video src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
             </div>
           </article>
         </div>
