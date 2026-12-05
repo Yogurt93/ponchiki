@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Псковские пончики — два павильона в Пскове</title>
+  <title>Псковские пончики — два ресторана в Пскове</title>
   <link rel="stylesheet" href="assets/vendor/aura-glow.css">
   <style>
     :root {
@@ -774,8 +774,9 @@
       border-radius: 16px;
       padding: 18px 20px;
       margin-bottom: 22px;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .video-top {
@@ -854,7 +855,7 @@
 
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -1049,7 +1050,7 @@
 
     @media (max-width: 1024px) {
       .video-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1126,7 +1127,7 @@
       }
     }
   </style>
-<meta property="og:title" content="Псковские пончики — два павильона в Пскове">
+<meta property="og:title" content="Псковские пончики — два ресторана в Пскове">
 <meta property="og:type" content="website">
 <meta property="og:image" content="./assets/images/og.webp">
 
@@ -1147,7 +1148,7 @@
         Псковские пончики
       </div>
       <nav class="nav">
-        <a href="#video">Как готовим</a>
+        <a href="#video">Кухня</a>
         <a href="#photos">Фото</a>
         <a href="#reviews">Отзывы</a>
         <a href="#points">Точки</a>
@@ -1166,12 +1167,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Псков · два павильона</span>
-          <h1>Пончики, за которыми возвращаются</h1>
-          <p class="hero-desc">Свежая выпечка каждый день. В меню 15 видов начинок — всегда есть из чего выбрать. Можно взять с собой или съесть на месте. На сайте — адреса, фото и кнопка написать.</p>
+          <span class="eyebrow">Псков · два ресторана</span>
+          <h1>Легендарные горячие пончики, за которыми возвращаются</h1>
+          <p class="hero-desc">Работаем с 2015 года. Классический советский рецепт без химии и ГМО. У нас открытая кухня и всегда чистое растительное масло — весь процесс производства у вас на глазах.</p>
           <div class="hero-btns">
             <a class="btn btn-primary" href="mailto:aspskov@gmail.com">Написать</a>
-            <a class="btn btn-outline" href="#points">Два павильона</a>
+            <a class="btn btn-outline" href="#points">Два ресторана</a>
           </div>
           <div class="stats">
             <div class="stat"><strong>5.0</strong><span>рейтинг на картах</span></div>
@@ -1189,8 +1190,8 @@
       <div class="container">
         <article class="ny-card">
           <div class="ny-copy">
-            <span class="eyebrow">Сезон · уют в павильонах</span>
-            <h2>Новогодняя атмосфера в наших павильонах</h2>
+            <span class="eyebrow">Сезон · уют в ресторанах</span>
+            <h2>Новогодняя атмосфера в наших ресторанах</h2>
             <p>Гирлянды, тёплый свет и горячие пончики — загляните в гости на Некрасова и Рижский проспект.</p>
           </div>
           <div class="ny-media">
@@ -1203,14 +1204,19 @@
     <section id="video">
       <div class="container">
         <div class="section-head">
-          <h2>Как мы готовим</h2>
+          <h2>Наша кухня</h2>
           <p>Короткие ролики с кухни.</p>
         </div>
-        <div class="fillings-banner">15 видов свежих начинок каждый день</div>
+        <div class="fillings-banner">Используем 15 кондитерских начинок — ежедневно в наличии 6 вкусов. Также изготавливаем тонкие блины и сэндвичи. У нас вкусно!</div>
         <div class="video-grid">
           <article class="video-slot">
             <div class="video-frame">
               <video src="./videos/testo.mp4" playsinline muted loop preload="metadata" controls></video>
+            </div>
+          </article>
+          <article class="video-slot">
+            <div class="video-frame">
+              <video src="./videos/gotovka.mp4" playsinline muted loop preload="metadata" controls></video>
             </div>
           </article>
           <article class="video-slot">
@@ -1220,7 +1226,7 @@
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/gotovka.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video src="./videos/sandwich.mp4" playsinline muted loop preload="metadata" controls></video>
             </div>
           </article>
         </div>
@@ -1229,10 +1235,6 @@
 
     <section id="photos">
       <div class="container">
-        <div class="section-head">
-          <h2>Как это выглядит</h2>
-          <p>Две точки — нажми на фасад, чтобы посмотреть продукцию.</p>
-        </div>
         <div class="gallery-grid">
           <article class="photo-card" data-gallery="nekrasova" data-index="0">
             <span class="photo-badge">Смотреть фото · 4</span>
@@ -1255,7 +1257,7 @@
     <section id="reviews">
       <div class="container">
         <div class="section-head">
-          <h2>Что говорят гости</h2>
+          <h2>Отзывы о нас</h2>
           <p>Рейтинг 5.0 на Яндекс Картах · более 1 100 оценок</p>
         </div>
         <div class="reviews-grid">
