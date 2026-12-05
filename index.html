@@ -1181,7 +1181,7 @@
           </div>
         </div>
         <div class="hero-media">
-          <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком">
+          <img src="images/product-1.jpg" alt="Пончики в сахарной пудре с напитком" decoding="async">
         </div>
       </div>
     </section>
@@ -1195,7 +1195,7 @@
             <p>Гирлянды, тёплый свет и горячие пончики — загляните в гости на Некрасова и Рижский проспект.</p>
           </div>
           <div class="ny-media">
-            <video src="./videos/newyear.mp4" playsinline muted loop preload="metadata" controls></video>
+            <video src="./videos/newyear.mp4" poster="./videos/poster-newyear.webp" playsinline muted loop preload="metadata" controls></video>
           </div>
         </article>
       </div>
@@ -1211,22 +1211,22 @@
         <div class="video-grid">
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/testo.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video src="./videos/testo.mp4" poster="./videos/poster-testo.webp" playsinline muted loop preload="none" controls></video>
             </div>
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/gotovka.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video src="./videos/gotovka.mp4" poster="./videos/poster-gotovka.webp" playsinline muted loop preload="none" controls></video>
             </div>
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video class="video-landscape" src="./videos/bliny.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video class="video-landscape" src="./videos/bliny.mp4" poster="./videos/poster-bliny.webp" playsinline muted loop preload="none" controls></video>
             </div>
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/sandwich.mp4" playsinline muted loop preload="metadata" controls></video>
+              <video src="./videos/sandwich.mp4" poster="./videos/poster-sandwich.webp" playsinline muted loop preload="none" controls></video>
             </div>
           </article>
         </div>
@@ -1239,14 +1239,14 @@
           <article class="photo-card" data-gallery="nekrasova" data-index="0">
             <span class="photo-badge">Смотреть фото · 4</span>
             <div class="photo-box">
-              <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17">
+                <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17" loading="lazy" decoding="async">
             </div>
             <div class="photo-caption">Некрасова, 17 · фасад</div>
           </article>
           <article class="photo-card" data-gallery="rizhsky" data-index="0">
             <span class="photo-badge">Смотреть фото · 4</span>
             <div class="photo-box">
-              <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
+                <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16" loading="lazy" decoding="async">
             </div>
             <div class="photo-caption">Рижский пр., 16 · фасад</div>
           </article>
@@ -1308,7 +1308,7 @@
           <glow-card variant="border">
             <article class="loc-card">
               <div class="loc-media">
-                <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17">
+              <img src="images/facade-nekrasova.jpg" alt="Фасад Псковские пончики, Некрасова, 17" loading="lazy" decoding="async">
               </div>
               <div class="loc-body">
                 <h3>Некрасова, 17</h3>
@@ -1316,7 +1316,7 @@
                 <div class="loc-actions">
                   <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
                   <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
-                  <button class="btn btn-outline btn-sm" type="button" data-map="images/map-nekrasova.png">Схема проезда</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-map="images/map-nekrasova.jpg">Схема проезда</button>
                 </div>
               </div>
             </article>
@@ -1324,7 +1324,7 @@
           <glow-card variant="border">
             <article class="loc-card">
               <div class="loc-media">
-                <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16">
+              <img src="images/facade-rizhsky.jpg" alt="Фасад Псковские пончики, Рижский пр., 16" loading="lazy" decoding="async">
               </div>
               <div class="loc-body">
                 <h3>Рижский пр., 16</h3>
@@ -1332,7 +1332,7 @@
                 <div class="loc-actions">
                   <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
                   <a class="btn btn-outline btn-sm" href="https://vk.com/club101041099" target="_blank" rel="noopener">ВК</a>
-                  <button class="btn btn-outline btn-sm" type="button" data-map="images/map-rizhsky.png">Схема проезда</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-map="images/map-rizhsky.jpg">Схема проезда</button>
                 </div>
               </div>
             </article>
@@ -1342,13 +1342,13 @@
         <div class="slider-wrap">
           <glow-card class="glow-slider" variant="border">
           <div class="slider-box" id="ppSlider">
-            <img class="slider-slide is-active" src="images/product-1.jpg" alt="Пончики в пудре">
-            <img class="slider-slide" src="images/product-2.jpg" alt="Румяные пончики">
-            <img class="slider-slide" src="images/product-3.jpg" alt="Сет пончиков">
-            <img class="slider-slide" src="images/product-4.jpg" alt="Пончики и кофе">
-            <img class="slider-slide" src="images/nekrasova-donut.jpg" alt="Пончик в сахарной пудре с кофе">
-            <img class="slider-slide" src="images/nekrasova-snack.jpg" alt="Выпечка с начинкой и кофе">
-            <img class="slider-slide" src="images/nekrasova-sandwich.jpg" alt="Сэндвич с начинкой, Некрасова, 17">
+            <img class="slider-slide is-active" src="images/product-1.jpg" alt="Пончики в пудре" loading="lazy" decoding="async">
+            <img class="slider-slide" src="images/product-2.jpg" alt="Румяные пончики" loading="lazy" decoding="async">
+            <img class="slider-slide" src="images/product-3.jpg" alt="Сет пончиков" loading="lazy" decoding="async">
+            <img class="slider-slide" src="images/product-4.jpg" alt="Пончики и кофе" loading="lazy" decoding="async">
+            <img class="slider-slide" src="images/nekrasova-donut.jpg" alt="Пончик в сахарной пудре с кофе" loading="lazy" decoding="async">
+            <img class="slider-slide" src="images/nekrasova-snack.jpg" alt="Выпечка с начинкой и кофе" loading="lazy" decoding="async">
+            <img class="slider-slide" src="images/nekrasova-sandwich.jpg" alt="Сэндвич с начинкой, Некрасова, 17" loading="lazy" decoding="async">
             <button type="button" class="slider-btn slider-prev" id="ppPrev" aria-label="Назад">‹</button>
             <button type="button" class="slider-btn slider-next" id="ppNext" aria-label="Вперёд">›</button>
           </div>
@@ -1357,7 +1357,7 @@
         </div>
 
         <div class="qr-block">
-          <img src="./images/qr-vk.png" width="160" height="160" alt="QR-код на группу ВКонтакте">
+          <img src="./images/qr-vk.png" width="160" height="160" alt="QR-код на группу ВКонтакте" loading="lazy" decoding="async">
           <div>
             <h3>Группа ВКонтакте</h3>
             <p>Наведите камеру на QR — новости, фото и обновления.</p>
@@ -1403,7 +1403,7 @@
   <div class="modal-backdrop" id="mapModal" hidden aria-hidden="true">
     <div class="modal-content">
       <button class="modal-close" id="mapModalClose" type="button" aria-label="Закрыть">×</button>
-      <img id="mapModalImg" alt="Схема проезда">
+      <img id="mapModalImg" alt="Схема проезда" decoding="async">
     </div>
   </div>
 
@@ -1412,7 +1412,7 @@
       <button class="modal-close" id="photoModalClose" type="button" aria-label="Закрыть">×</button>
       <div class="gallery-title" id="photoModalTitle"></div>
       <div class="gallery-stage" id="photoStage">
-        <img id="photoModalImg" alt="">
+        <img id="photoModalImg" alt="" decoding="async">
         <button type="button" class="slider-btn slider-prev" id="photoPrev" aria-label="Назад">‹</button>
         <button type="button" class="slider-btn slider-next" id="photoNext" aria-label="Вперёд">›</button>
       </div>
