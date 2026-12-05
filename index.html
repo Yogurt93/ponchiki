@@ -821,6 +821,44 @@
       background: #120d0a;
       border: 1px solid rgba(232, 184, 92, 0.35);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .sound-toggle {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(18, 13, 10, 0.84);
+      color: #f7efe8;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .sound-toggle:hover {
+      border-color: rgba(232, 93, 63, 0.7);
+    }
+
+    .sound-toggle svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .sound-toggle.is-on .icon-sound-off,
+    .sound-toggle:not(.is-on) .icon-sound-on {
+      display: none;
     }
 
     .ny-media video {
@@ -1204,7 +1242,12 @@
             <p>Гирлянды, тёплый свет и горячие пончики — загляните в гости на Некрасова и Рижский проспект.</p>
           </div>
           <div class="ny-media">
-            <video src="./videos/newyear.mp4" poster="./videos/poster-newyear.webp" playsinline muted loop preload="metadata" controls></video>
+            <video src="./videos/newyear.mp4" poster="./videos/poster-newyear.webp" autoplay muted loop playsinline preload="metadata" controls></video>
+            <button type="button" class="sound-toggle" id="nySoundToggle" aria-pressed="false">
+              <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+              <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+              <span>Включить звук</span>
+            </button>
           </div>
         </article>
       </div>
@@ -1220,22 +1263,22 @@
         <div class="video-grid">
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/testo.mp4" poster="./videos/poster-testo.webp" playsinline muted loop preload="none" controls></video>
+              <video src="./videos/testo.mp4" poster="./videos/poster-testo.webp" playsinline preload="none" controls></video>
             </div>
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/gotovka.mp4" poster="./videos/poster-gotovka.webp" playsinline muted loop preload="none" controls></video>
+              <video src="./videos/gotovka.mp4" poster="./videos/poster-gotovka.webp" playsinline preload="none" controls></video>
             </div>
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video class="video-landscape" src="./videos/bliny.mp4" poster="./videos/poster-bliny.webp" playsinline muted loop preload="none" controls></video>
+              <video class="video-landscape" src="./videos/bliny.mp4" poster="./videos/poster-bliny.webp" playsinline preload="none" controls></video>
             </div>
           </article>
           <article class="video-slot">
             <div class="video-frame">
-              <video src="./videos/sandwich.mp4" poster="./videos/poster-sandwich.webp" playsinline muted loop preload="none" controls></video>
+              <video src="./videos/sandwich.mp4" poster="./videos/poster-sandwich.webp" playsinline preload="none" controls></video>
             </div>
           </article>
         </div>
@@ -1501,27 +1544,68 @@
       if (e.target === mapModal) closeMapModal();
     });
 
-    const kitchenVideos = Array.from(document.querySelectorAll('main video'));
+    const allVideos = Array.from(document.querySelectorAll('main video'));
+    const nyVideo = document.querySelector('.ny-media video');
+    const kitchenVideos = Array.from(document.querySelectorAll('.video-grid video'));
+    const nySoundToggle = document.getElementById('nySoundToggle');
+
+    function pauseOthers(current) {
+      allVideos.forEach((other) => {
+        if (other !== current && !other.paused) other.pause();
+      });
+    }
+
+    function setNySoundUi(on) {
+      if (!nySoundToggle) return;
+      nySoundToggle.classList.toggle('is-on', on);
+      nySoundToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const label = nySoundToggle.querySelector('span');
+      if (label) label.textContent = on ? 'Выключить звук' : 'Включить звук';
+    }
+
     kitchenVideos.forEach((video) => {
-      video.addEventListener('mouseenter', () => video.play().catch(() => {}));
-      video.addEventListener('mouseleave', () => {
-        if (!video.dataset.inView) video.pause();
+      video.addEventListener('play', () => {
+        video.muted = false;
+        video.volume = 1;
+        pauseOthers(video);
       });
     });
-    if ('IntersectionObserver' in window) {
+
+    if (nyVideo) {
+      nyVideo.muted = true;
+      nyVideo.volume = 1;
+      nyVideo.addEventListener('play', () => pauseOthers(nyVideo));
+      nyVideo.addEventListener('volumechange', () => setNySoundUi(!nyVideo.muted && nyVideo.volume > 0));
+    }
+
+    if (nySoundToggle && nyVideo) {
+      nySoundToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (nyVideo.muted) {
+          nyVideo.muted = false;
+          nyVideo.volume = 1;
+          pauseOthers(nyVideo);
+          nyVideo.play().catch(() => {});
+          setNySoundUi(true);
+        } else {
+          nyVideo.muted = true;
+          setNySoundUi(false);
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window && nyVideo) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          const video = entry.target;
           if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-            video.dataset.inView = '1';
-            video.play().catch(() => {});
+            nyVideo.play().catch(() => {});
           } else {
-            delete video.dataset.inView;
-            video.pause();
+            nyVideo.pause();
           }
         });
       }, { threshold: [0.45] });
-      kitchenVideos.forEach((video) => io.observe(video));
+      io.observe(nyVideo);
     }
 
     const galleries = {
