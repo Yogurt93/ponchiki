@@ -855,8 +855,9 @@
 
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
+      align-items: stretch;
     }
 
     .video-slot {
@@ -868,8 +869,7 @@
 
     .video-frame {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      max-height: 560px;
+      aspect-ratio: 9 / 16;
       background: #120d0a;
       overflow: hidden;
       position: relative;
@@ -1074,9 +1074,12 @@
       .gallery-grid,
       .reviews-grid,
       .locations-grid,
-      .video-grid,
       .footer-legal {
         grid-template-columns: 1fr;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .ny-card {
@@ -1114,7 +1117,7 @@
 
       .video-frame {
         max-height: 70vh;
-        aspect-ratio: 3 / 4;
+        aspect-ratio: 9 / 16;
       }
 
       .qr-block {
@@ -1124,6 +1127,12 @@
 
       .qr-block > div {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .video-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
