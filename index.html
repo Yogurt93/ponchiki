@@ -167,11 +167,10 @@
     .header-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
       padding-top: 14px;
       padding-bottom: 14px;
-      flex-wrap: wrap;
     }
 
     .brand {
@@ -303,6 +302,14 @@
       font-size: 17px;
       color: var(--muted);
       max-width: 520px;
+    }
+
+    .hero-desc p {
+      margin: 0 0 10px;
+    }
+
+    .hero-desc p:last-child {
+      margin-bottom: 0;
     }
 
     .hero-btns {
@@ -1191,15 +1198,6 @@
   </div>
   <header class="header">
     <div class="container header-inner">
-      <div class="brand">
-        Псковские пончики
-      </div>
-      <nav class="nav">
-        <a href="#video">Кухня</a>
-        <a href="#photos">Фото</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#points">Точки</a>
-      </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
         <button class="btn btn-outline btn-sm" id="themeToggle" type="button" aria-label="Переключить тему">
@@ -1216,7 +1214,11 @@
         <div>
           <span class="eyebrow">Псков · два ресторана</span>
           <h1>Легендарные горячие пончики, за которыми возвращаются</h1>
-          <p class="hero-desc">Работаем с 2015 года. Классический советский рецепт без химии и ГМО. У нас открытая кухня и всегда чистое растительное масло — весь процесс производства у вас на глазах.</p>
+          <div class="hero-desc">
+            <p>Работаем с 2015 года.</p>
+            <p>Классический «советский» рецепт, без «химии» и ГМО.</p>
+            <p>У нас открытая кухня и всегда чистое растительное масло — весь процесс производства у вас на глазах.</p>
+          </div>
           <div class="hero-btns">
             <a class="btn btn-primary" href="mailto:aspskov@gmail.com">Написать</a>
             <a class="btn btn-outline" href="#points">Два ресторана</a>
