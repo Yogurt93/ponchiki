@@ -167,18 +167,22 @@
     .header-inner {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
       padding-top: 14px;
       padding-bottom: 14px;
+      flex-wrap: nowrap;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: block;
       font-weight: 700;
       font-size: 18px;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .draft-badge {
@@ -207,6 +211,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -305,7 +310,8 @@
     }
 
     .hero-desc p {
-      margin: 0 0 10px;
+      display: block;
+      margin: 0 0 6px;
     }
 
     .hero-desc p:last-child {
@@ -787,7 +793,8 @@
     }
 
     .fillings-banner p {
-      margin: 0 0 8px;
+      display: block;
+      margin: 0 0 6px;
     }
 
     .fillings-banner p:last-child {
@@ -1187,6 +1194,36 @@
       .video-grid {
         grid-template-columns: 1fr;
       }
+
+      .header .container {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+
+      .header-inner {
+        gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .brand {
+        font-size: 13px;
+        letter-spacing: -0.03em;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .header .btn-sm {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      #themeToggle {
+        min-width: 36px;
+        padding: 7px 8px;
+      }
     }
   </style>
 <meta property="og:title" content="Псковские ПОНЧИКИ — два ресторана в Пскове">
@@ -1206,6 +1243,7 @@
   </div>
   <header class="header">
     <div class="container header-inner">
+      <a class="brand" href="#">Псковские ПОНЧИКИ</a>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="mailto:aspskov@gmail.com">Написать</a>
         <button class="btn btn-outline btn-sm" id="themeToggle" type="button" aria-label="Переключить тему">
